@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevGuard Auditoria — segurança e SEO do seu site</title>
+  <meta name="description" content="Auditoria gratuita e passiva de segurança e SEO: descubra falhas do seu site em português simples e receba um prompt pronto para corrigir.">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta property="og:title" content="DevGuard Auditoria — segurança e SEO do seu site">
+  <meta property="og:description" content="Descubra as falhas do seu site antes que virem problema. Relatório em português simples e prompt de correção pronto.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/styles.css" as="style">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#auditoria" data-i18n="skip">Pular para a auditoria</a>
+  <div class="bg-scene" aria-hidden="true">
+    <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="grid-floor"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="DevGuard Auditoria">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 41 9v13c0 11-7.2 19.4-17 23C14.2 41.4 7 33 7 22V9Z" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="m16.5 24.5 5.2 5.2L32 19.4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">DevGuard <strong data-i18n="brandAudit">Auditoria</strong><small>por DevFeraBoy &lt;/&gt;</small></span>
+    </a>
+    <nav class="topnav" aria-label="Principal">
+      <a href="#como-funciona" data-i18n="navHow">Como funciona</a>
+      <a href="#o-que-analisa" data-i18n="navWhat">O que analisa</a>
+      <a href="#limites" data-i18n="navLimits">Limites</a>
+      <label class="lang-picker" data-i18n-tip="tipLang">
+        <span class="sr-only" data-i18n="language">Idioma</span>
+        <select id="langSelect" aria-label="Idioma / Language / Idioma">
+          <option value="pt">Português</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+        </select>
+      </label>
+      <button id="themeToggle" class="theme-toggle" type="button" data-i18n-tip="tipTheme" data-i18n="theme">Tema</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="auditoria">
+      <p class="eyebrow reveal" data-i18n="eyebrow">Auditoria passiva · gratuita · sem cadastro</p>
+      <h1 class="reveal"><span data-i18n="heroTitleA">Descubra as falhas do seu site</span> <span class="accent" data-i18n="heroTitleB">antes que virem problema.</span></h1>
+      <p class="hero-sub reveal" data-i18n="heroSub">Segurança, confiança, SEO e boas práticas em um relatório em português simples — com um prompt pronto para corrigir cada problema. Sem atacar o site de ninguém: só leitura pública, como um visitante comum.</p>
+
+      <form id="auditForm" class="audit-card reveal" novalidate>
+        <label for="urlInput" data-i18n="urlLabel">Endereço do site</label>
+        <div class="audit-row">
+          <input id="urlInput" name="url" type="text" inputmode="url" autocomplete="url"
+                 placeholder="seusite.com.br" required maxlength="2048">
+          <button id="auditButton" data-i18n-tip="tipAnalyze" type="submit" data-i18n="analyze">Analisar site</button>
+        </div>
+        <label class="consent">
+          <input id="authorized" type="checkbox" required>
+          <span data-i18n="consent">Confirmo que o site é meu ou que tenho autorização para auditá-lo.</span>
+        </label>
+        <details class="urlscan-box">
+          <summary data-i18n="urlscanSummary">Histórico no urlscan.io (opcional)</summary>
+          <label for="urlscanKey" data-i18n="urlscanLabel">Sua chave de API do urlscan.io</label>
+          <input id="urlscanKey" type="password" autocomplete="off" maxlength="200"
+                 placeholder="cole sua chave (opcional)">
+          <p class="privacy-note" data-i18n="urlscanHint">A chave é usada só nesta análise, não fica salva e nada é enviado para scan público: só consultamos o histórico do domínio.</p>
+        </details>
+        <div class="audit-actions">
+          <span class="privacy-note" id="storageNote" data-i18n="storageNote">Os relatórios ficam salvos na pasta relatorios/ do projeto, no seu computador.</span>
+        </div>
+        <p id="formError" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <div id="progress" class="progress" hidden aria-live="polite">
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <p id="progressText"></p>
+      </div>
+
+      <div id="historyWrap" class="history" hidden>
+        <div class="history-head">
+          <h2 data-i18n="savedReports">Relatórios salvos no projeto</h2>
+          <span class="privacy-note" data-i18n="savedReportsHint">pasta relatorios/</span>
+        </div>
+        <ul id="historyList"></ul>
+      </div>
+
+      <div id="watchWrap" class="history" hidden>
+        <div class="history-head">
+          <h2 data-i18n="monitored">Sites monitorados</h2>
+          <span class="privacy-note" data-i18n="monitoredHint">Reanálise semanal, lembrada neste projeto</span>
+        </div>
+        <ul id="watchList"></ul>
+      </div>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="print-brand" aria-hidden="true">
+        <strong>DevGuard Auditoria</strong>
+        <span>por DevFeraBoy &lt;/&gt; · devferaboy@proton.me · devferaboy.vercel.app</span>
+      </div>
+      <div class="result-head tilt">
+        <div class="score-ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle id="ringFill" class="ring-fill" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="score-value"><strong id="scoreOverall">–</strong><small>/100</small></div>
+        </div>
+        <div class="result-summary">
+          <p class="eyebrow" data-i18n="resultEyebrow">Resultado da auditoria</p>
+          <h2 id="resultTitle">–</h2>
+          <p id="resultMeta" class="muted">–</p>
+          <p id="resultDelta" class="delta" hidden></p>
+          <p id="scoreNote" class="score-note" hidden></p>
+          <p id="savedNote" class="saved-note" hidden></p>
+          <div class="counts" id="resultCounts"></div>
+          <button id="watchButton" data-i18n-tip="tipWatch" class="watch-button" type="button"></button>
+        </div>
+      </div>
+
+      <div class="category-grid" id="categoryGrid"></div>
+
+      <section id="compareBox" class="compare-box" hidden>
+        <h2 data-i18n="compareTitle">Antes e depois</h2>
+        <p class="muted" id="compareSub"></p>
+        <div class="compare-scores" id="compareScores"></div>
+        <div class="compare-lists" id="compareLists"></div>
+      </section>
+
+      <div class="filters" role="group" aria-label="Filtros">
+        <button type="button" data-filter="all" class="filter active" data-i18n="filterAll">Todos</button>
+        <button type="button" data-filter="fail" class="filter" data-i18n="filterFail">Problemas</button>
+        <button type="button" data-filter="warn" class="filter" data-i18n="filterWarn">Atenção</button>
+        <button type="button" data-filter="pass" class="filter" data-i18n="filterPass">Aprovados</button>
+        <button type="button" data-filter="unknown" class="filter" data-i18n="filterUnknown">Não verificados</button>
+      </div>
+
+      <div id="findings" class="findings"></div>
+
+      <section class="prompt-box" aria-labelledby="promptTitle">
+        <div class="prompt-head">
+          <div>
+            <h2 id="promptTitle" data-i18n="promptTitle">Prompt de correção pronto</h2>
+            <p class="muted" data-i18n="promptSub">Copie e cole na sua IA de código favorita — ou entregue para quem cuida do seu site.</p>
+          </div>
+          <div class="prompt-actions">
+            <button id="copyPrompt" data-i18n-tip="tipCopyPrompt" type="button" data-i18n="copyPrompt">Copiar prompt</button>
+            <button id="downloadPrompt" data-i18n-tip="tipDownloadMd" type="button" class="secondary" data-i18n="downloadMd">Baixar .md</button>
+            <button id="printReport" data-i18n-tip="tipPrint" type="button" class="secondary" data-i18n="printPdf">Imprimir / PDF</button>
+            <button id="companyEmailButton" data-i18n-tip="tipCompany" type="button" class="secondary accent-outline" data-i18n="companyEmail">E-mail para a empresa</button>
+          </div>
+        </div>
+        <pre id="promptText" tabindex="0"></pre>
+        <p id="copyFeedback" class="copy-feedback" aria-live="polite"></p>
+
+        <div id="companyPanel" class="company-panel" hidden>
+          <h3 data-i18n="companyTitle">Mensagem para a empresa do site</h3>
+          <p class="muted" data-i18n="companySub">Texto respeitoso e sem alarmismo, pronto para enviar se você encontrou algo irregular. Revise antes de enviar e só mande para o contato oficial da empresa.</p>
+          <label for="companyEmailInput" data-i18n="companyEmailLabel">E-mail da empresa (opcional)</label>
+          <input id="companyEmailInput" type="email" inputmode="email" autocomplete="email" placeholder="contato@empresa.com.br">
+          <label for="companySubject" data-i18n="companySubjectLabel">Assunto</label>
+          <input id="companySubject" type="text">
+          <label for="companyBody" data-i18n="companyBodyLabel">Mensagem</label>
+          <textarea id="companyBody" rows="14"></textarea>
+          <div class="prompt-actions">
+            <button id="copyCompany" data-i18n-tip="tipCopyMessage" type="button" data-i18n="copyMessage">Copiar mensagem</button>
+            <a id="openCompanyMail" data-i18n-tip="tipOpenMail" class="mail-link secondary" href="#" data-i18n="openMail">Abrir no meu e-mail</a>
+          </div>
+          <p id="companyFeedback" class="copy-feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="cta-box">
+        <h2 data-i18n="ctaTitle">Quer que eu corrija ou recrie seu site?</h2>
+        <p><span data-i18n="ctaTextA">Site profissional a partir de</span> <strong>R$ 499</strong><span data-i18n="ctaTextB">, com entrega em até 7 dias após o briefing e o envio completo dos materiais.</span></p>
+        <div class="cta-actions">
+          <a class="cta-primary" href="mailto:devferaboy@proton.me?subject=Quero%20corrigir%20ou%20recriar%20meu%20site" data-i18n="ctaEmail">Enviar e-mail: devferaboy@proton.me</a>
+          <a class="cta-secondary" href="https://devferaboy.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="ctaModels">Ver modelos de sites</a>
+        </div>
+      </section>
+    </section>
+
+    <section class="section reveal" id="como-funciona">
+      <p class="eyebrow" data-i18n="howEyebrow">Como funciona</p>
+      <h2 data-i18n="howTitle">Três passos, sem complicação</h2>
+      <div class="cards">
+        <article class="tilt"><span class="step">1</span><h3 data-i18n="step1Title">Informe o endereço</h3><p data-i18n="step1Text">Digite o site que é seu ou que você tem autorização para auditar.</p></article>
+        <article class="tilt"><span class="step">2</span><h3 data-i18n="step2Title">Leitura passiva</h3><p data-i18n="step2Text">A ferramenta lê a página pública e os cabeçalhos de resposta, como um navegador comum. Nada é explorado ou alterado.</p></article>
+        <article class="tilt"><span class="step">3</span><h3 data-i18n="step3Title">Relatório + correção</h3><p data-i18n="step3Text">Você recebe nota, explicação em linguagem simples e um prompt pronto para corrigir cada item.</p></article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="o-que-analisa">
+      <p class="eyebrow" data-i18n="coverageEyebrow">Cobertura</p>
+      <h2 data-i18n="coverageTitle">O que a auditoria verifica</h2>
+      <div class="cards">
+        <article class="tilt"><h3 data-i18n="catSecurity">Segurança</h3><p data-i18n="coverageSecurity">HTTPS e certificado SSL, HSTS, CSP, proteção contra incorporação, cookies, conteúdo misto, arquivos sensíveis expostos como .env e .git, reputação do domínio em blacklists públicas e sinais de invasão na página.</p></article>
+        <article class="tilt"><h3 data-i18n="catTrust">Confiança</h3><p data-i18n="coverageTrust">Idade e registro do domínio, sinais de golpe no endereço, domínios de terceiros carregados, formulários de senha/pagamento, dados de loja (CNPJ, contato e troca) e histórico opcional no urlscan.io. Sinais com evidência, sem selo garantido.</p></article>
+        <article class="tilt"><h3>SEO</h3><p data-i18n="coverageSeo">Título, descrição, link canônico, adaptação para celular, prévia do WhatsApp, robots.txt e sitemap.xml.</p></article>
+        <article class="tilt"><h3 data-i18n="catPractices">Boas práticas</h3><p data-i18n="coveragePractices">Tempo de resposta, compressão, cache, favicon, codificação e texto alternativo nas imagens.</p></article>
+      </div>
+    </section>
+
+    <section class="section limits reveal" id="limites">
+      <p class="eyebrow" data-i18n="limitsEyebrow">Transparência</p>
+      <h2 data-i18n="limitsTitle">O que esta ferramenta não faz</h2>
+      <ul>
+        <li data-i18n="limit1">Não é um teste de invasão (pentest) e não tenta explorar falhas.</li>
+        <li data-i18n="limit2">Não garante que um site esteja “100% seguro” — nenhum scanner sério promete isso.</li>
+        <li><span data-i18n="limit3a">Quando algo não pode ser confirmado, o relatório diz</span> <strong data-i18n="limit3b">não verificado</strong><span data-i18n="limit3c">, em vez de inventar resultado.</span></li>
+        <li data-i18n="limit4">Use somente em sites seus ou com autorização do dono.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>DevGuard <span data-i18n="brandAudit">Auditoria</span></strong> — <span data-i18n="footerA">projeto original de DevFeraBoy</span> &lt;/&gt;</p>
+    <p class="muted" data-i18n="footerB">Auditoria passiva de segurança e SEO. No modo local, os relatórios ficam na pasta relatorios/ do projeto.</p>
+  </footer>
+</body>
+</html>
